@@ -136,12 +136,13 @@ def main():
     focus = len(out_list) - hot
     print(f"解析完成：共获取 {len(out_list)} 条新闻（热点新闻 {hot} 条，焦点新闻 {focus} 条）")
     print(f"数据已保存至：{os.path.abspath(DATA_FILE)}")
-    print("-" * 100)
-    print(_pad("序号", 6) + _pad("类型", 12) + _pad("标题", 44) + "详情页链接")
+    print("-" * 96)
+    print(_pad("序号", 6) + _pad("类型", 12) + _pad("标题", 36) + "详情页链接")
     for index, (news_type, title, href) in enumerate(out_list[:12], start=1):
-        short_title = title if len(title) <= 20 else title[:20] + "..."
-        print(_pad(str(index), 6) + _pad(news_type, 12) + _pad(short_title, 44) + href)
-    print("-" * 100)
+        short_title = title if len(title) <= 16 else title[:16] + "..."
+        short_href = href if len(href) <= 40 else href[:40] + "…"
+        print(_pad(str(index), 6) + _pad(news_type, 12) + _pad(short_title, 36) + short_href)
+    print("-" * 96)
     print(f"耗时：{time.time() - start:.2f} 秒")
 
 
